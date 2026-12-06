@@ -48,5 +48,4 @@ Create objects in this order and activate each:
 
 ## Known simplifications
 - No draft handling, no authority checks (`authorization master ( global )` with empty implementation)
-- Plain text status codes instead of a value help / domain
-- Not unit tested yet
+
