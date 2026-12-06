@@ -1,0 +1,70 @@
+managed implementation in class zbp_r_rapcustomer unique;
+strict ( 2 );
+
+define behavior for ZR_RapCustomer alias Customer
+persistent table zrap_customer
+lock master
+authorization master ( global )
+etag master LastChangedAt
+{
+  create;
+  update;
+  delete;
+
+  field ( numbering : managed, readonly ) CustomerUuid;
+  field ( readonly ) CreatedBy, CreatedAt, LastChangedBy, LastChangedAt;
+  field ( mandatory ) CustomerId, CustomerName;
+
+  association _Order { create; }
+
+  validation validateEmail on save { field Email; create; update; }
+
+  mapping for zrap_customer
+  {
+    CustomerUuid  = customer_uuid;
+    CustomerId    = customer_id;
+    CustomerName  = customer_name;
+    Email         = email;
+    Country       = country;
+    CreatedBy     = created_by;
+    CreatedAt     = created_at;
+    LastChangedBy = last_changed_by;
+    LastChangedAt = last_changed_at;
+  }
+}
+
+define behavior for ZR_RapOrder alias Order
+implementation in class zbp_r_raporder unique
+persistent table zrap_order
+lock dependent by _Customer
+authorization dependent by _Customer
+etag dependent by _Customer
+{
+  update;
+  delete;
+
+  field ( numbering : managed, readonly ) OrderUuid;
+  field ( readonly ) CustomerUuid, Status, CreatedBy, CreatedAt, LastChangedBy, LastChangedAt;
+  field ( mandatory ) OrderId, TotalAmount, CurrencyCode;
+
+  association _Customer;
+
+  determination setInitialStatus on modify { create; }
+  validation validateAmount on save { field TotalAmount; create; update; }
+  action ( features : instance ) cancelOrder result [1] $self;
+
+  mapping for zrap_order
+  {
+    OrderUuid     = order_uuid;
+    CustomerUuid  = customer_uuid;
+    OrderId       = order_id;
+    OrderDate     = order_date;
+    TotalAmount   = total_amount;
+    CurrencyCode  = currency_code;
+    Status        = status;
+    CreatedBy     = created_by;
+    CreatedAt     = created_at;
+    LastChangedBy = last_changed_by;
+    LastChangedAt = last_changed_at;
+  }
+}

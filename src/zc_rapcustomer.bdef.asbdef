@@ -1,0 +1,21 @@
+projection;
+strict ( 2 );
+
+define behavior for ZC_RapCustomer alias Customer
+{
+  use create;
+  use update;
+  use delete;
+
+  use association _Order { create; }
+}
+
+define behavior for ZC_RapOrder alias Order
+{
+  use update;
+  use delete;
+
+  use action cancelOrder;
+
+  use association _Customer;
+}

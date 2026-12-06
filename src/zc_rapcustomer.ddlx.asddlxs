@@ -1,0 +1,24 @@
+@Metadata.layer: #CUSTOMER
+annotate view ZC_RapCustomer with
+{
+  @UI.facet: [
+    { id: 'CustomerFacet', purpose: #STANDARD, type: #IDENTIFICATION_REFERENCE,
+      label: 'Customer', position: 10 },
+    { id: 'OrderFacet', purpose: #STANDARD, type: #LINEITEM_REFERENCE,
+      label: 'Orders', position: 20, targetElement: '_Order' } ]
+
+  @UI.hidden: true
+  CustomerUuid;
+
+  @UI: { lineItem: [{ position: 10 }], identification: [{ position: 10 }], selectionField: [{ position: 10 }] }
+  CustomerId;
+
+  @UI: { lineItem: [{ position: 20 }], identification: [{ position: 20 }] }
+  CustomerName;
+
+  @UI: { lineItem: [{ position: 30 }], identification: [{ position: 30 }] }
+  Email;
+
+  @UI: { lineItem: [{ position: 40 }], identification: [{ position: 40 }] }
+  Country;
+}

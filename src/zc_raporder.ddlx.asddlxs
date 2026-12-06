@@ -1,0 +1,29 @@
+@Metadata.layer: #CUSTOMER
+annotate view ZC_RapOrder with
+{
+  @UI.facet: [
+    { id: 'OrderFacet', purpose: #STANDARD, type: #IDENTIFICATION_REFERENCE,
+      label: 'Order', position: 10 } ]
+
+  @UI.hidden: true
+  OrderUuid;
+
+  @UI.hidden: true
+  CustomerUuid;
+
+  @UI: { lineItem: [{ position: 10 }], identification: [{ position: 10 }] }
+  OrderId;
+
+  @UI: { lineItem: [{ position: 20 }], identification: [{ position: 20 }] }
+  OrderDate;
+
+  @UI: { lineItem: [{ position: 30 }], identification: [{ position: 30 }] }
+  TotalAmount;
+
+  @UI: { lineItem: [{ position: 40 }], identification: [{ position: 40 }] }
+  Status;
+
+  @UI.lineItem: [{ type: #FOR_ACTION, dataAction: 'cancelOrder', label: 'Cancel Order', position: 50 }]
+  @UI.identification: [{ type: #FOR_ACTION, dataAction: 'cancelOrder', label: 'Cancel Order', position: 50 }]
+  CurrencyCode;
+}

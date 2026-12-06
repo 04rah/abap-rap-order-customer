@@ -1,0 +1,5 @@
+@EndUserText.label: 'Customer and Order Service'
+define service ZUI_RapCustomerOrder {
+  expose ZC_RapCustomer as Customer;
+  expose ZC_RapOrder    as Order;
+}
